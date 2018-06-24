@@ -33,9 +33,25 @@ Original instructions: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/insta
 1. `curl -O http://us.download.nvidia.com/tesla/384.145/NVIDIA-Linux-x86_64-384.145.run`
 1. `sudo /bin/sh ./NVIDIA-Linux-x86_64-384.145.run`
 1. `rm NVIDIA-Linux-x86_64-384.145.run`
+1. `sudo apt-get remove --purge -y gcc make linux-headers-$(uname -r)`
+1. `sudo apt-get autoremove -y`
+1. `sudo apt-get autoclean -y`
 1. `sudo reboot`
 
 (wait for reboot)
 
 Test driver install: `$ nvidia-smi`
 
+#### Setup NVIDIA Docker runtime
+
+Original instructions: https://github.com/NVIDIA/nvidia-docker
+
+1. `curl -s -L https://nvidia.github.io/nvidia-docker/gpgkey | sudo apt-key add -`
+1. `distribution=$(. /etc/os-release;echo $ID$VERSION_ID)`
+1. `curl -s -L https://nvidia.github.io/nvidia-docker/$distribution/nvidia-docker.list | sudo tee /etc/apt/sources.list.d/nvidia-docker.list`
+1. `sudo apt-get update`
+1. `sudo apt-get install -y nvidia-docker2`
+1. `sudo pkill -SIGHUP dockerd`
+
+Test: `sudo nvidia-container-cli --load-kmods info`
+And: `docker run --rm --runtime=nvidia -ti nvidia/cuda`
