@@ -33,7 +33,7 @@ Original instructions: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/insta
 1. `sudo apt-get install -y gcc make linux-headers-$(uname -r)`
 1. `cd /tmp`
 1. `curl -O http://us.download.nvidia.com/tesla/384.145/NVIDIA-Linux-x86_64-384.145.run`
-1. `sudo /bin/sh ./NVIDIA-Linux-x86_64-384.145.run`
+1. `sudo /bin/sh ./NVIDIA-Linux-x86_64-384.145.run` Note: accept (OK) the popups regarding guessing at the X Windows library location, and 32-bit compatibility.
 1. `rm NVIDIA-Linux-x86_64-384.145.run`
 1. `sudo apt-get remove --purge -y gcc make linux-headers-$(uname -r)`
 1. `sudo apt-get autoremove -y`
