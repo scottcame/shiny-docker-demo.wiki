@@ -1,0 +1,41 @@
+### Steps for setting up an AWS EC2 instance for Docker+R+Keras
+
+Based loosely on: https://github.com/NVIDIA/nvidia-docker (docker setup)
+
+After launching a p2.xlarge instance...
+
+#### Set up Docker
+
+Original instructions: https://docs.docker.com/install/linux/docker-ce/ubuntu/
+
+1. `sudo apt-get update`
+1. `sudo apt-get install apt-transport-https ca-certificates curl software-properties-common`
+1. `curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -`
+1. `sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"`
+1. `sudo apt-get update`
+1. `sudo apt-get install docker-ce`
+1. `sudo groupadd docker`
+1. `sudo usermod -aG docker $USER`
+
+Test: `$ docker run hello-world`
+
+#### Install NVIDIA drivers
+
+Original instructions: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/install-nvidia-driver.html#obtain-nvidia-driver-linux
+
+1. `sudo apt-get upgrade -y linux-aws`
+1. `sudo reboot`
+
+(wait for reboot)
+
+1. `sudo apt-get install -y gcc make linux-headers-$(uname -r)`
+1. `cd /tmp`
+1. `curl -O http://us.download.nvidia.com/tesla/384.145/NVIDIA-Linux-x86_64-384.145.run`
+1. `sudo /bin/sh ./NVIDIA-Linux-x86_64-384.145.run`
+1. `rm NVIDIA-Linux-x86_64-384.145.run`
+1. `sudo reboot`
+
+(wait for reboot)
+
+Test driver install: `$ nvidia-smi`
+
