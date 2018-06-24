@@ -17,6 +17,8 @@ Original instructions: https://docs.docker.com/install/linux/docker-ce/ubuntu/
 1. `sudo usermod -aG docker $USER`
 1. `sudo reboot`
 
+(wait for reboot...usually takes 30-60 seconds)
+
 Test: `$ docker run hello-world`
 
 #### Install NVIDIA drivers
