@@ -100,7 +100,40 @@ Original instructions: https://github.com/NVIDIA/nvidia-docker
 1. `sudo pkill -SIGHUP dockerd`
 
 Test: `sudo nvidia-container-cli --load-kmods info`
-And: `docker run --rm --runtime=nvidia -ti nvidia/cuda`
+
+```$ sudo nvidia-container-cli --load-kmods info
+NVRM version:   384.145
+CUDA version:   9.0
+
+Device Index:   0
+Device Minor:   0
+Model:          Tesla K80
+GPU UUID:       GPU-a261b3a1-a7c4-5170-2494-2b9e09cf0b82
+Bus Location:   00000000:00:1e.0
+Architecture:   3.7
+```
+
+And: `docker run --rm --runtime=nvidia -ti nvidia/cuda nvidia-smi`
+
+```$ docker run --rm --runtime=nvidia -ti nvidia/cuda nvidia-smi
+Sun Jun 24 17:09:59 2018
++-----------------------------------------------------------------------------+
+| NVIDIA-SMI 384.145                Driver Version: 384.145                   |
+|-------------------------------+----------------------+----------------------+
+| GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
+|===============================+======================+======================|
+|   0  Tesla K80           Off  | 00000000:00:1E.0 Off |                    0 |
+| N/A   61C    P0    60W / 149W |      0MiB / 11439MiB |     98%      Default |
++-------------------------------+----------------------+----------------------+
+
++-----------------------------------------------------------------------------+
+| Processes:                                                       GPU Memory |
+|  GPU       PID   Type   Process name                             Usage      |
+|=============================================================================|
+|  No running processes found                                                 |
++-----------------------------------------------------------------------------+
+```
 
 Note that to run containers with the GPU available, you have to use the nvidia runtime
 
