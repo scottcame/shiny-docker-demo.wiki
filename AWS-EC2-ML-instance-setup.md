@@ -2,7 +2,7 @@
 
 Based loosely on: https://github.com/NVIDIA/nvidia-docker (docker setup)
 
-Start by launching a p2.xlarge instance with Ubuntu 16.04. Then follow the steps in each section below.
+Start by launching a p2.xlarge instance with Ubuntu 16.04. Then follow the steps in each section below (via ssh into the instance, using the key pair you selected at launch).
 
 #### Set up Docker
 
