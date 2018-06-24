@@ -15,6 +15,7 @@ Original instructions: https://docs.docker.com/install/linux/docker-ce/ubuntu/
 1. `sudo apt-get update`
 1. `sudo apt-get install -y docker-ce`
 1. `sudo usermod -aG docker $USER`
+1. `sudo reboot`
 
 Test: `$ docker run hello-world`
 
