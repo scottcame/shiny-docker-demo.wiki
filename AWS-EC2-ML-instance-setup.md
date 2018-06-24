@@ -14,7 +14,6 @@ Original instructions: https://docs.docker.com/install/linux/docker-ce/ubuntu/
 1. `sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"`
 1. `sudo apt-get update`
 1. `sudo apt-get install -y docker-ce`
-1. `sudo groupadd docker`
 1. `sudo usermod -aG docker $USER`
 
 Test: `$ docker run hello-world`
