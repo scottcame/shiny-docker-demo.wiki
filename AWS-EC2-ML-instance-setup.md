@@ -2,7 +2,7 @@
 
 Based loosely on: https://github.com/NVIDIA/nvidia-docker (docker setup)
 
-After launching a p2.xlarge instance...
+Start by launching a p2.xlarge instance with Ubuntu 16.04. Then follow the steps in each section below.
 
 #### Set up Docker
 
@@ -55,3 +55,7 @@ Original instructions: https://github.com/NVIDIA/nvidia-docker
 
 Test: `sudo nvidia-container-cli --load-kmods info`
 And: `docker run --rm --runtime=nvidia -ti nvidia/cuda`
+
+Note that to run containers with the GPU available, you have to use the nvidia runtime
+
+
